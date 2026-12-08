@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f7f4" />
+  <title>Lucky Loop — Spin the wheel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#"><span class="brand-icon">↻</span> luckyloop<span class="brand-dot">.</span></a><div class="top-actions"><button class="text-button" id="resetBtn">↺ <span>Reset</span></button><button class="share-button" id="shareBtn">Share wheel <span>↗</span></button></div></header>
+  <main class="layout">
+    <section class="wheel-column">
+      <div class="eyebrow"><span class="live-dot"></span> YOUR NEXT PICK IS ONE SPIN AWAY</div>
+      <h1>Make the <span>big decision.</span></h1>
+      <p class="subhead">Add your options, take a breath, and let the wheel decide.</p>
+      <div class="wheel-stage">
+        <div class="pointer"></div>
+        <div class="wheel-frame"><canvas id="wheel" width="900" height="900" aria-label="Wheel with options"></canvas><button class="hub" id="hubButton" type="button" aria-label="Spin the wheel" title="Spin the wheel"><span aria-hidden="true">↻</span></button></div>
+        <div class="stage-shadow"></div>
+      </div>
+      <button class="spin-button" id="spinBtn"><span class="spin-icon">↻</span> SPIN THE WHEEL <span class="spin-arrow">→</span></button>
+      <p class="spin-note">✦ &nbsp;The wheel knows what to do.</p>
+    </section>
+    <aside class="side-panel">
+      <div class="panel-header"><div><span class="section-label">YOUR WHEEL</span><h2>The contenders <span class="count" id="count">0</span></h2></div><button id="clearBtn" class="clear-button">Clear all</button></div>
+      <label class="sr-only" for="namesInput">One option per line</label><textarea id="namesInput" spellcheck="false" aria-label="One option per line"></textarea>
+      <div class="helper"><span>↵</span> One option per line</div>
+      <div class="panel-tools"><button id="shuffleBtn" class="tool-button">⤨ &nbsp;Shuffle</button><button id="sortBtn" class="tool-button">↕ &nbsp;Sort A–Z</button></div>
+      <div class="divider"></div>
+      <details class="advanced"><summary><span>✧</span> Customize your wheel <span class="chevron" aria-hidden="true"></span></summary><div class="custom-content"><label for="colorInput">Wheel colors</label><select id="colorInput"><option value="default">Sunshine (default)</option><option value="pastel">Soft pastels</option><option value="ocean">Ocean breeze</option></select><label class="remove-label"><input id="removeWinner" type="checkbox"> Remove winner after each spin</label></div></details>
+      <div class="panel-foot"><div class="foot-icon">✦</div><div><strong>Good things happen by chance.</strong><p>Every option gets an equal shot.</p></div></div>
+    </aside>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle"><div class="modal-card"><button class="modal-close" id="closeModal" aria-label="Close">×</button><div class="confetti">✦</div><p class="section-label">THE WHEEL HAS SPOKEN</p><h2 id="resultTitle">It's a match!</h2><div class="winner-name" id="winnerName"></div><button id="againBtn" class="spin-button">SPIN AGAIN <span class="spin-arrow">→</span></button></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
